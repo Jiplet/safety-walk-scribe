@@ -1,0 +1,63 @@
+# your-org.md.example
+
+Copy this file to `your-org.md` (already gitignored, so it stays local) and
+fill in your own organisation's settings. `scribe.py` reads `your-org.md` if
+it exists, and falls back to this example file otherwise. Every field below
+gets pasted directly into the prompt sent to the model, so keep the option
+lists worded exactly as they appear in your safety system's dropdowns: that's
+what lets the drafted record match your picklists without editing.
+
+## Organisation
+Acme Services
+
+## Safety system name
+the safety system
+<!-- e.g. "SiteSafe", "EventPro", whatever your organisation calls its
+     incident/event management system. Used so the record's language matches
+     where it's headed. -->
+
+## Risk areas (picklist)
+- Working at height
+- Mobile plant and vehicle interaction
+- Energy isolation
+- Confined spaces
+- Excavation and ground disturbance
+- Lifting operations
+- Driving and fatigue
+- Live services and utilities strike
+- Hazardous substances
+- Work near traffic or rail
+- Other
+<!-- Replace with your organisation's own critical risk list if it differs.
+     See guide/critical-risks.md for the reasoning behind this default set. -->
+
+## Finding categories (picklist, for opportunities for improvement)
+- Behaviour
+- Process or procedure
+- Plant or equipment
+- Environment or site condition
+- Design
+- Culture
+- Other
+
+## Hierarchy of control levels (picklist)
+- Elimination
+- Substitution
+- Engineering control
+- Administrative control
+- Personal protective equipment
+<!-- Standard hierarchy of controls, highest to lowest. Keep in this order:
+     the scribe prompt asks the model to prefer higher-order controls. -->
+
+## Sharing channel
+the monthly safety leaders forum
+<!-- Where "what was done well" findings should be shared for maximum reach:
+     a channel, a forum, a distribution list. -->
+
+## Default owner role
+Site Supervisor
+<!-- Who an action defaults to, marked [confirm], if the notes don't name a
+     specific person. -->
+
+## Date format
+DD/MM/YYYY
