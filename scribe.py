@@ -40,6 +40,7 @@ Keys
 import argparse
 import os
 import subprocess
+import tempfile
 import sys
 from pathlib import Path
 
@@ -120,8 +121,15 @@ def call_openai(prompt: str, model: str, api_key: str) -> str:
 
 def build_claude_cli_argv(prompt: str, model: str) -> list:
     """Build the argv for the Claude Code CLI. Kept separate from the actual
-    subprocess call so tests can check the command without running it."""
-    return ["claude", "-p", prompt, "--model", model, "--output-format", "text"]
+    subprocess call so tests can check the command without running it.
+
+    `--setting-sources ""` matters: without it the CLI loads the operator's own
+    user-level CLAUDE.md and memory, and that personal context can bleed into the
+    drafted record. With it, the model sees only this prompt."""
+    return [
+        "claude", "-p", prompt, "--model", model, "--output-format", "text",
+        "--setting-sources", "",
+    ]
 
 
 def call_claude_cli(prompt: str, model: str, timeout: int = CLAUDE_CLI_TIMEOUT_SEC) -> str:
@@ -130,7 +138,10 @@ def call_claude_cli(prompt: str, model: str, timeout: int = CLAUDE_CLI_TIMEOUT_S
     subscription that login uses, not per-token API pricing."""
     argv = build_claude_cli_argv(prompt, model)
     try:
-        result = subprocess.run(argv, capture_output=True, text=True, timeout=timeout)
+        # neutral cwd: keeps any project-level CLAUDE.md out of the model's context too
+        result = subprocess.run(
+            argv, capture_output=True, text=True, timeout=timeout, cwd=tempfile.gettempdir()
+        )
     except FileNotFoundError:
         sys.exit(
             "ERROR: 'claude' CLI not found on PATH. Install Claude Code "

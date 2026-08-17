@@ -107,7 +107,9 @@ notes didn't support.
 **No API key on hand?** If you have Claude Code installed and logged in,
 add `--provider claude-cli --model sonnet` (or `haiku` / `opus`) to any of
 the commands above. It shells out to the `claude` CLI instead of an API,
-billed on your existing subscription rather than per-token pricing. This is
+billed on your existing subscription rather than per-token pricing. The call
+passes `--setting-sources ""` and runs from a neutral directory, so your own
+CLAUDE.md and memory never bleed into a drafted record. This is
 how `examples/riverside-depot/record.md` in this repo was actually
 generated; see the footer of that file.
 
